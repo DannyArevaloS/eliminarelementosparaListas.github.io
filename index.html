@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Filtrador de Listas</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f4f6f8;
+    }
+    h1 {
+        color: #333;
+    }
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        font-family: monospace;
+    }
+    button {
+        padding: 10px 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1d4ed8;
+    }
+    #output {
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 10px;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+<body>
+
+<h1>Filtrador de Listas</h1>
+
+<label>Lista original (uno por línea):</label>
+<textarea id="originalList" rows="10" placeholder="Pega aquí la lista original..."></textarea>
+
+<label>Elementos a eliminar (uno por línea):</label>
+<textarea id="removeList" rows="10" placeholder="Pega aquí los elementos que quieres quitar..."></textarea>
+
+<button onclick="filter()">Filtrar</button>
+
+<h2>Resultado:</h2>
+<div id="output"></div>
+
+<script>
+function filter() {
+    const original = document.getElementById("originalList").value;
+    const toRemove = document.getElementById("removeList").value;
+
+    const originalLines = original
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line !== "");
+
+    const removeLines = toRemove
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line !== "");
+
+    const removeSet = new Set(removeLines);
+    const filtered = originalLines.filter(item => !removeSet.has(item));
+
+    document.getElementById("output").textContent = filtered.join("\n");
+}
+</script>
+
+</body>
+</html>
